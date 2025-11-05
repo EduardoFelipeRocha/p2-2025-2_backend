@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  web:
+    build: ./php   # <-- usamos o Dockerfile personalizado
+    container_name: php_web
+    volumes:
+      - ./php:/var/www/html
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
+
+  db:
+    image: mysql:5.7
+    container_name: mysql_db
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: user_db
+      MYSQL_USER: user
+      MYSQL_PASSWORD: user_password
+    volumes:
+      - ./sql:/docker-entrypoint-initdb.d
+    ports:
+      - "3307:3306"
